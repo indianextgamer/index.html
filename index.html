@@ -1,0 +1,29 @@
+<h2>Question Answer Game 🔥</h2>
+<p id="q">India Ka Capital Kya Hai?</p>
+<button onclick="check('Delhi')">Delhi</button>
+<button onclick="check('Mumbai')">Mumbai</button>
+<button onclick="check('Kolkata')">Kolkata</button>
+<p id="res"></p>
+<button onclick="nextQ()">Next Question</button>
+<script>
+let qs = [
+  {q:"India Ka Capital Kya Hai?", a:"Delhi", o:["Delhi","Mumbai","Kolkata"]},
+  {q:"Taj Mahal Kahan Hai?", a:"Agra", o:["Agra","Delhi","Jaipur"]},
+  {q:"Sabse Bada Animal Kaunsa Hai?", a:"Blue Whale", o:["Elephant","Blue Whale","Lion"]}
+];
+let i = 0;
+function show(){
+  document.getElementById("q").innerHTML = qs[i].q;
+  document.getElementById("res").innerHTML = "";
+}
+function check(a){
+  if(a==qs[i].a){ document.getElementById("res").innerHTML="Sahi Jawab! 🔥 Tum Jeet Gaye!"; }
+  else{ document.getElementById("res").innerHTML="Galat Jawab! Fir Try Karo!"; }
+}
+function nextQ(){ i=(i+1)%qs.length; show(); 
+  let btns = document.querySelectorAll("button");
+  btns[0].innerHTML=qs[i].o[0]; btns[0].onclick=()=>check(qs[i].o[0]);
+  btns[1].innerHTML=qs[i].o[1]; btns[1].onclick=()=>check(qs[i].o[1]);
+  btns[2].innerHTML=qs[i].o[2]; btns[2].onclick=()=>check(qs[i].o[2]);
+}
+</script>
